@@ -18,8 +18,10 @@ export default function HomeMotion() {
     // Menu (phones)
     const menu = $('#menu');
     const mb = $<HTMLButtonElement>('#menuBtn');
+    const nav = $('.sff nav');
     const setMenu = (o: boolean) => {
       menu?.classList.toggle('open', o);
+      nav?.classList.toggle('menu-open', o);
       document.body.style.overflow = o ? 'hidden' : '';
       if (mb) {
         mb.textContent = o ? 'Close' : 'Menu';
@@ -45,6 +47,10 @@ export default function HomeMotion() {
     $('#prev')?.addEventListener('click', prev);
     $('#next')?.addEventListener('click', next);
     strip?.addEventListener('keydown', onKey);
+
+    const onScrollNav = () => nav?.classList.toggle('solid', window.scrollY > window.innerHeight * 0.7);
+    onScrollNav();
+    window.addEventListener('scroll', onScrollNav, { passive: true });
 
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let killed = false;
@@ -159,17 +165,23 @@ export default function HomeMotion() {
             );
           });
 
-          // Postcard wall: zoom through the grid until the centre photo fills the screen
-          const grid = $('#grid')!;
-          const c = grid.querySelector('.c') as HTMLElement;
-          const zs = () => Math.max(window.innerWidth / c.offsetWidth, window.innerHeight / c.offsetHeight) * 1.03;
-          gsap.set(grid, { x: 0, y: 0, xPercent: -50, yPercent: -50 });
-          gsap
-            .timeline({ scrollTrigger: { trigger: '#wall', start: 'top top', end: 'bottom bottom', scrub: 1, invalidateOnRefresh: true } })
-            .fromTo(grid, { scale: 0.62, rotate: -4 }, { scale: zs, rotate: 0, ease: 'power2.in', duration: 1 })
-            .to('#wall .intro', { opacity: 0, y: -40, duration: 0.25 }, 0.05)
-            .to('#wall .over', { opacity: 1, duration: 0.2 }, 0.85)
-            .from('#wall .over h2', { y: 40, duration: 0.2 }, 0.85);
+          // Postcard wall: zoom through the grid until the centre photo fills the screen (desktop).
+          // Phones get a plain grid with simple reveals.
+          mm.add('(min-width:900px)', () => {
+            const grid = $('#grid')!;
+            const c = grid.querySelector('.c') as HTMLElement;
+            const zs = () => Math.max(window.innerWidth / c.offsetWidth, window.innerHeight / c.offsetHeight) * 1.03;
+            gsap.set(grid, { x: 0, y: 0, xPercent: -50, yPercent: -50 });
+            gsap
+              .timeline({ scrollTrigger: { trigger: '#wall', start: 'top top', end: 'bottom bottom', scrub: 1, invalidateOnRefresh: true } })
+              .fromTo(grid, { scale: 0.62, rotate: -4 }, { scale: zs, rotate: 0, ease: 'power2.in', duration: 1 })
+              .to('#wall .intro', { opacity: 0, y: -40, duration: 0.25 }, 0.05)
+              .to('#wall .over', { opacity: 1, duration: 0.2 }, 0.85)
+              .from('#wall .over h2', { y: 40, duration: 0.2 }, 0.85);
+          });
+          mm.add('(max-width:899px)', () => {
+            $$('#wall .grid figure').forEach((f) => gsap.from(f, { y: 30, opacity: 0, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: f, start: 'top 92%' } }));
+          });
 
           // Steps rise in
           $$('#how .step b').forEach((b) => gsap.from(b, { yPercent: 60, opacity: 0, duration: 1, ease: 'power4.out', scrollTrigger: { trigger: b, start: 'top 90%' } }));
@@ -226,6 +238,7 @@ export default function HomeMotion() {
       $('#next')?.removeEventListener('click', next);
       strip?.removeEventListener('keydown', onKey);
       cleanups.forEach((f) => f());
+      window.removeEventListener('scroll', onScrollNav);
       document.body.style.overflow = '';
       root.classList.remove('no-motion');
     };
