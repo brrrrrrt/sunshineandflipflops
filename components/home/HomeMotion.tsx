@@ -20,6 +20,7 @@ export default function HomeMotion() {
     const mb = $<HTMLButtonElement>('#menuBtn');
     const setMenu = (o: boolean) => {
       menu?.classList.toggle('open', o);
+      document.body.style.overflow = o ? 'hidden' : '';
       if (mb) {
         mb.textContent = o ? 'Close' : 'Menu';
         mb.setAttribute('aria-expanded', String(o));
@@ -59,6 +60,8 @@ export default function HomeMotion() {
         ]);
         if (killed) return;
         gsap.registerPlugin(ScrollTrigger);
+        // Phones: don't re-measure when the browser's address bar slides in and out (avoids jumps on iPhone).
+        ScrollTrigger.config({ ignoreMobileResize: true });
         const fine = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
 
         let lenis: InstanceType<typeof Lenis> | null = null;
@@ -114,6 +117,9 @@ export default function HomeMotion() {
             .from('#hero .media img', { scale: 1.25, duration: 2.2, ease: 'power3.out' }, t0)
             .from('#hero h1 .line>span', { yPercent: 110, duration: 1.2, stagger: 0.12, ease: 'power4.out' }, t0 + 0.25)
             .from('#hero .meta span', { opacity: 0, y: 14, duration: 0.8, stagger: 0.08 }, t0 + 0.55);
+          // Safety net: if animation frames are throttled (background tab, battery saver), finish the intro anyway.
+          const done = window.setTimeout(() => { if (intro.progress() < 1) intro.progress(1); }, (t0 + 3) * 1000);
+          cleanups.push(() => window.clearTimeout(done));
 
           // Hero tucks into a framed card as you scroll away
           gsap
@@ -139,7 +145,7 @@ export default function HomeMotion() {
           mm.add('(min-width:900px)', () => {
             const tr = $('#track')!;
             const dist = () => tr.scrollWidth - window.innerWidth;
-            const ride = gsap.to(tr, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '#spec .ride', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 1, invalidateOnRefresh: true } });
+            const ride = gsap.to(tr, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '#spec .ride', start: 'top top', end: () => '+=' + dist(), pin: true, anticipatePin: 1, scrub: 1, invalidateOnRefresh: true } });
             $$('.card .pic img').forEach((img) =>
               gsap.fromTo(img, { xPercent: -6 }, { xPercent: 6, ease: 'none', scrollTrigger: { trigger: img.closest('.card'), containerAnimation: ride, start: 'left right', end: 'right left', scrub: true } }),
             );
@@ -220,6 +226,7 @@ export default function HomeMotion() {
       $('#next')?.removeEventListener('click', next);
       strip?.removeEventListener('keydown', onKey);
       cleanups.forEach((f) => f());
+      document.body.style.overflow = '';
       root.classList.remove('no-motion');
     };
   }, []);

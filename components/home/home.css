@@ -208,3 +208,12 @@ html.lenis,html.lenis body{height:auto}
 .sff .dd-list li[aria-selected=true]::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--sun)}
 @keyframes sff-dd{from{opacity:0;transform:translateY(-6px) scaleY(.96)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.sff .dd-list{animation:none}}
+/* Phones */
+.sff a,.sff button,.sff .dd-list li{-webkit-tap-highlight-color:transparent}
+.sff .dd-list{scroll-margin-bottom:100px}
+.sff input,.sff textarea,.sff .dd-btn{-webkit-appearance:none;appearance:none}
+@media(max-width:899px){
+ .sff .book{bottom:calc(14px + env(safe-area-inset-bottom));height:54px}
+ .sff #contact{padding-bottom:140px}
+ .sff #menu a{padding:4px 0}
+}
