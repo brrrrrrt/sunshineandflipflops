@@ -77,7 +77,9 @@ function Dropdown({ labelId, options, value, onChange }: { labelId: string; opti
       if (!wrap.current?.contains(e.target as Node)) setOpen(false);
     };
     document.addEventListener('pointerdown', away);
-    list.current?.focus();
+    list.current?.focus({ preventScroll: true });
+    // Keep the whole list on screen, clear of the fixed booking bar on phones.
+    list.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     return () => document.removeEventListener('pointerdown', away);
   }, [open]);
 
