@@ -217,3 +217,62 @@ html.lenis,html.lenis body{height:auto}
  .sff #contact{padding-bottom:140px}
  .sff #menu a{padding:4px 0}
 }
+
+/* ---------- Phones and small tablets: calmer, non-overlapping layouts ---------- */
+@media(max-width:899px){
+ .sff nav{mix-blend-mode:normal;color:var(--white);transition:background .35s,color .35s,box-shadow .35s;padding-block:12px}
+ .sff nav.solid{background:rgba(255,253,249,.94);color:var(--ink);box-shadow:0 1px 0 var(--line);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px)}
+ .sff nav.menu-open{background:transparent;color:var(--white);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+ .sff #menuBtn{min-width:44px;text-align:right}
+ .sff section[id],.sff header[id]{scroll-margin-top:64px}
+
+ .sff #hero h1{font-size:clamp(52px,15vw,84px);line-height:.92}
+ .sff #hero .copy{bottom:calc(150px + env(safe-area-inset-bottom))}
+ .sff #hero .meta{bottom:calc(96px + env(safe-area-inset-bottom))}
+
+ .sff #intro{padding-top:96px}
+ .sff #intro p.big{font-size:clamp(28px,8vw,40px);line-height:1.1}
+ .sff #about h2{font-size:clamp(38px,11vw,56px);margin:14px 0 22px}
+ .sff #about .ph{aspect-ratio:4/4.4}
+
+ .sff #spec .head{padding-top:90px;padding-bottom:30px}
+ .sff #spec .head h2{font-size:clamp(48px,14vw,72px)}
+ .sff .card h3{font-size:clamp(30px,8.6vw,42px);margin:16px 0 6px;line-height:1}
+ .sff .card .tag{font-size:22px;margin-bottom:12px}
+ .sff .card ul li{font-size:14px}
+ .sff .card ul li span:last-child{flex:none;max-width:48%}
+
+ .sff #wall{height:auto;padding:84px 0 20px}
+ .sff #wall .stage{position:static;height:auto;overflow:visible;display:flex;flex-direction:column}
+ .sff #wall .intro{position:static;max-width:none;padding:0 var(--pad);margin-bottom:26px}
+ .sff #wall .intro h2{font-size:clamp(36px,10vw,52px);background:none;padding:0;margin:0;line-height:1}
+ .sff #wall .grid{position:static;transform:none!important;width:auto;margin:0 var(--pad);grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;will-change:auto}
+ .sff #wall .grid figure{aspect-ratio:4/5;border-radius:6px}
+ .sff #wall .grid figure:nth-child(3n+1){grid-column:1/-1;aspect-ratio:16/11}
+ .sff #wall .grid figure:nth-child(n+10){display:none}
+ .sff #wall .over{position:static;opacity:1!important;background:none;color:var(--ink);text-align:left;place-items:start;padding:30px var(--pad) 0;pointer-events:auto}
+ .sff #wall .over h2{font-size:clamp(30px,8.4vw,44px);text-shadow:none;max-width:16ch;transform:none!important;line-height:1.02}
+ .sff #wall .over p{color:var(--mute);margin-top:10px}
+
+ .sff #cards{padding-top:60px}
+ .sff #cards .top h2{font-size:clamp(30px,8.4vw,44px)}
+ .sff #strip{gap:12px;scroll-padding-inline:var(--pad)}
+ .sff #strip figure{width:72vw}
+ .sff #strip figcaption{flex-direction:column;gap:2px;font-size:14px}
+ .sff #strip figcaption span{text-align:left}
+
+ .sff #how h2{font-size:clamp(44px,13vw,64px)}
+ .sff #how .step b{font-size:64px}
+ .sff #how .steps{gap:34px}
+
+ .sff #faq h2{font-size:clamp(44px,13vw,64px)}
+ .sff #faq summary{font-size:19px;padding:22px 0}
+ .sff #contact h2{font-size:clamp(38px,11vw,56px);line-height:1}
+ .sff #contact .side a{font-size:18px;overflow-wrap:anywhere}
+
+ .sff #go{height:auto;min-height:100svh}
+ .sff #go .in{position:relative;inset:auto;padding:60vh var(--pad) calc(110px + env(safe-area-inset-bottom))}
+ .sff #go h2{font-size:clamp(96px,30vw,150px)}
+ .sff #go .row .pill{display:none}
+ .sff footer .legal{flex-direction:column;align-items:flex-start}
+}
