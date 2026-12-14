@@ -1,7 +1,6 @@
 import Header from '@/components/site/Header';
 import Footer from '@/components/site/Footer';
 import ScrollReveal from '@/components/site/ScrollReveal';
-import Newsletter from '@/components/site/Newsletter';
 import FloatCall from '@/components/site/FloatCall';
 import BlogIndex from '@/components/site/BlogIndex';
 import { getPublishedPosts } from '@/lib/data';
@@ -24,14 +23,6 @@ export default async function BlogPage() {
       <Header home={false} />
       <ScrollReveal />
       <BlogIndex featured={featured} posts={rest} />
-      <Newsletter
-        eyebrow="Travel notes, now and then"
-        title="Get new posts in your inbox."
-        text="A short note when I publish something worth reading: a resort review, a planning tip, or a deal worth jumping on. No spam, just useful travel notes."
-        button="Subscribe"
-        magnet=""
-        success="Thanks! You are on the list."
-      />
       <Footer home={false} />
       <FloatCall />
     </>

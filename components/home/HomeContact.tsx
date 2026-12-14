@@ -1,0 +1,145 @@
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
+
+const TRIP_TYPES = ['All-Inclusive Escape', 'Disney / Parks', 'Caribbean', 'Wellness Retreat', 'Cruise', 'Not sure yet'];
+
+type Status = 'idle' | 'sending' | 'ok' | 'err';
+
+/** Posts to /api/contact, which stores the note as a lead in Mary's Studio. */
+export default function HomeContact() {
+  const empty = { name: '', email: '', trip_type: TRIP_TYPES[0], message: '' };
+  const [form, setForm] = useState(empty);
+  const [status, setStatus] = useState<Status>('idle');
+
+  const set =
+    (k: keyof typeof form) =>
+    (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
+      setForm((f) => ({ ...f, [k]: e.target.value }));
+
+  async function onSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setStatus('sending');
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(form),
+      });
+      if (!res.ok) throw new Error('failed');
+      setStatus('ok');
+      setForm(empty);
+    } catch {
+      setStatus('err');
+    }
+  }
+
+  return (
+    <form onSubmit={onSubmit}>
+      <label>
+        Your name
+        <input required autoComplete="name" value={form.name} onChange={set('name')} />
+      </label>
+      <label>
+        Email
+        <input type="email" required autoComplete="email" value={form.email} onChange={set('email')} />
+      </label>
+      <div className="full field">
+        <span id="tripLabel">What kind of trip?</span>
+        <Dropdown labelId="tripLabel" options={TRIP_TYPES} value={form.trip_type} onChange={(v) => setForm((f) => ({ ...f, trip_type: v }))} />
+      </div>
+      <label className="full">
+        Tell me a little about it
+        <textarea required value={form.message} onChange={set('message')} />
+      </label>
+      <button className="pill" type="submit" disabled={status === 'sending'}>
+        {status === 'sending' ? 'Sending' : 'Send my note'} <span aria-hidden="true">&rarr;</span>
+      </button>
+      <div id="formMsg" role="status">
+        {status === 'ok' && "Thank you. Your note just landed with me, and I'll reply personally, usually within a day."}
+        {status === 'err' && 'Something went wrong. Please try again, or call me directly.'}
+      </div>
+    </form>
+  );
+}
+
+/** Custom, keyboard-accessible dropdown (listbox pattern) styled to match the site. */
+function Dropdown({ labelId, options, value, onChange }: { labelId: string; options: string[]; value: string; onChange: (v: string) => void }) {
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState(Math.max(0, options.indexOf(value)));
+  const wrap = useRef<HTMLDivElement>(null);
+  const btn = useRef<HTMLButtonElement>(null);
+  const list = useRef<HTMLUListElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const away = (e: PointerEvent) => {
+      if (!wrap.current?.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener('pointerdown', away);
+    list.current?.focus();
+    return () => document.removeEventListener('pointerdown', away);
+  }, [open]);
+
+  const choose = (i: number) => {
+    onChange(options[i]);
+    setActive(i);
+    setOpen(false);
+    btn.current?.focus();
+  };
+
+  const onListKey = (e: React.KeyboardEvent) => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); setActive((a) => Math.min(options.length - 1, a + 1)); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); setActive((a) => Math.max(0, a - 1)); }
+    else if (e.key === 'Home') { e.preventDefault(); setActive(0); }
+    else if (e.key === 'End') { e.preventDefault(); setActive(options.length - 1); }
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(active); }
+    else if (e.key === 'Escape' || e.key === 'Tab') { setOpen(false); if (e.key === 'Escape') btn.current?.focus(); }
+  };
+
+  const onBtnKey = (e: React.KeyboardEvent) => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); setActive(Math.max(0, options.indexOf(value))); setOpen(true); }
+  };
+
+  return (
+    <div className={`dd${open ? ' open' : ''}`} ref={wrap}>
+      <button
+        type="button"
+        ref={btn}
+        className="dd-btn"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-labelledby={`${labelId} ddv-${labelId}`}
+        onClick={() => { setActive(Math.max(0, options.indexOf(value))); setOpen((o) => !o); }}
+        onKeyDown={onBtnKey}
+      >
+        <span id={`ddv-${labelId}`}>{value}</span>
+        <i aria-hidden="true" />
+      </button>
+      <ul
+        ref={list}
+        className="dd-list"
+        role="listbox"
+        tabIndex={-1}
+        aria-labelledby={labelId}
+        aria-activedescendant={open ? `dd-${labelId}-${active}` : undefined}
+        onKeyDown={onListKey}
+        hidden={!open}
+      >
+        {options.map((o, i) => (
+          <li
+            key={o}
+            id={`dd-${labelId}-${i}`}
+            role="option"
+            aria-selected={o === value}
+            className={i === active ? 'on' : undefined}
+            onPointerEnter={() => setActive(i)}
+            onClick={() => choose(i)}
+          >
+            {o}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
