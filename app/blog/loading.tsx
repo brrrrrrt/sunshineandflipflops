@@ -1,10 +1,13 @@
-import Header from '@/components/site/Header';
+import { SiteNav } from '@/components/home/SiteChrome';
 
 /** Skeleton shown while the Journal data loads. */
 export default function Loading() {
   return (
     <>
-      <Header home={false} />
+      <div className="sff">
+        <SiteNav home={false} />
+      </div>
+      <main className="journal">
       <section className="page-hero">
         <div className="page-hero-inner" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16 }}>
           <div className="skeleton sk-line" style={{ width: 120 }} />
@@ -27,6 +30,7 @@ export default function Loading() {
           ))}
         </div>
       </section>
+      </main>
     </>
   );
 }
