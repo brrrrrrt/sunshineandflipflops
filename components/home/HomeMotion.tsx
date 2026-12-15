@@ -15,23 +15,6 @@ export default function HomeMotion() {
     const $$ = <T extends Element = HTMLElement>(s: string) => Array.from(document.querySelectorAll(s)) as T[];
     const cleanups: (() => void)[] = [];
 
-    // Menu (phones)
-    const menu = $('#menu');
-    const mb = $<HTMLButtonElement>('#menuBtn');
-    const nav = $('.sff nav');
-    const setMenu = (o: boolean) => {
-      menu?.classList.toggle('open', o);
-      nav?.classList.toggle('menu-open', o);
-      document.body.style.overflow = o ? 'hidden' : '';
-      if (mb) {
-        mb.textContent = o ? 'Close' : 'Menu';
-        mb.setAttribute('aria-expanded', String(o));
-      }
-    };
-    const onMenu = () => setMenu(!menu?.classList.contains('open'));
-    mb?.addEventListener('click', onMenu);
-    $$('#menu a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
-
     // Postcard strip buttons
     const strip = $('#strip');
     const step = (d: number) => {
@@ -47,10 +30,6 @@ export default function HomeMotion() {
     $('#prev')?.addEventListener('click', prev);
     $('#next')?.addEventListener('click', next);
     strip?.addEventListener('keydown', onKey);
-
-    const onScrollNav = () => nav?.classList.toggle('solid', window.scrollY > window.innerHeight * 0.7);
-    onScrollNav();
-    window.addEventListener('scroll', onScrollNav, { passive: true });
 
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let killed = false;
@@ -233,13 +212,10 @@ export default function HomeMotion() {
 
     return () => {
       killed = true;
-      mb?.removeEventListener('click', onMenu);
       $('#prev')?.removeEventListener('click', prev);
       $('#next')?.removeEventListener('click', next);
       strip?.removeEventListener('keydown', onKey);
       cleanups.forEach((f) => f());
-      window.removeEventListener('scroll', onScrollNav);
-      document.body.style.overflow = '';
       root.classList.remove('no-motion');
     };
   }, []);

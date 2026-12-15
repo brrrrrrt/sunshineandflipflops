@@ -4,6 +4,7 @@ import { useState } from 'react';
 import type { Lead, LeadStatus } from '@/lib/types';
 import { deleteLead, setLeadStatus } from '@/lib/studio/actions';
 import { useToasts, ToastList } from './toasts';
+import { describeSource } from '@/lib/tracking';
 
 const FILTERS = [
   { k: 'all', l: 'All' },
@@ -26,6 +27,14 @@ export default function LeadsInbox({ initial }: { initial: Lead[] }) {
   const [filter, setFilter] = useState('all');
   const [pending, setPending] = useState<string | null>(null);
   const { toasts, ok, err } = useToasts();
+
+  // Tally of "How did you hear about me?" answers, most common first.
+  const heard = Object.entries(
+    leads.reduce<Record<string, number>>((acc, l) => {
+      if (l.heard_about) acc[l.heard_about] = (acc[l.heard_about] ?? 0) + 1;
+      return acc;
+    }, {}),
+  ).sort((a, b) => b[1] - a[1]);
 
   const shown = leads.filter((l) =>
     filter === 'all' ? true : filter === 'flagged' ? l.flagged : l.status === filter,
@@ -89,6 +98,17 @@ export default function LeadsInbox({ initial }: { initial: Lead[] }) {
         })}
       </div>
 
+      {heard.length ? (
+        <div className="s-card lead-sources">
+          <span className="lbl">How people found you</span>
+          {heard.map(([k, n]) => (
+            <span key={k} className="src">
+              {k} <b>{n}</b>
+            </span>
+          ))}
+        </div>
+      ) : null}
+
       {shown.length === 0 ? (
         <div className="s-card s-empty">
           <div className="big">Nothing here</div>
@@ -117,6 +137,13 @@ export default function LeadsInbox({ initial }: { initial: Lead[] }) {
                 <div className="flag-reason">
                   <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M8 5.5v3M8 11h.01M8 1.8 1.5 13.5h13L8 1.8Z" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" strokeLinecap="round"/></svg>
                   {l.flag_reason}
+                </div>
+              ) : null}
+
+              {l.heard_about || l.source ? (
+                <div className="lead-src">
+                  {l.heard_about ? <span>Heard about you: <b>{l.heard_about}</b></span> : null}
+                  {l.source ? <span>Arrived from: <b>{describeSource(l.source)}</b></span> : null}
                 </div>
               ) : null}
 

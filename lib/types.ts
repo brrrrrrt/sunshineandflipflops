@@ -44,6 +44,10 @@ export interface Lead {
   flag_reason: string;
   status: LeadStatus;
   created_at: string;
+  /** "How did you hear about me?" answer (added Dec 2026; empty on older leads). */
+  heard_about?: string | null;
+  /** utm tags / referrer / landing page of the visit (added Dec 2026). */
+  source?: { source?: string; medium?: string; campaign?: string; content?: string; referrer?: string; landing?: string } | null;
 }
 
 export const CATEGORY_LABELS: Record<string, string> = {

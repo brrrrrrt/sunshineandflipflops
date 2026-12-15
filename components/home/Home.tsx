@@ -4,24 +4,12 @@ import { SITE } from '@/lib/site';
 import { SPECIALTIES, WALL, PLACES, FAQ } from './content';
 import HomeContact from './HomeContact';
 import HomeMotion from './HomeMotion';
+import { BOOK, SiteNav, SiteFooter } from './SiteChrome';
+import Tracking from '@/components/Tracking';
 import './home.css';
-
-// Booking link comes from env (see lib/site.ts); this is the same public scheduling page as a fallback.
-const BOOK =
-  SITE.bookingUrl ||
-  'https://calendar.google.com/calendar/appointments/schedules/AcZssZ3ecaE6x5KLj8a-TO4RE1esq7sntgDHN6293GE9zaqQxcy9SUczfGgGkHkxiQsgH_l5LSEsrkB_?gv=true';
 
 const INTRO =
   "A boutique travel service for the trips you've been meaning to take, planned start to finish so all you have to do is show up.";
-
-const NAV: [string, string][] = [
-  ['#about', 'About Mary'],
-  ['#spec', 'Specialties'],
-  ['#wall', 'Postcards'],
-  ['/blog', 'Journal'],
-  ['#faq', 'FAQ'],
-  ['#contact', 'Contact'],
-];
 
 function Img({ k, alt, sizes, priority }: { k: string; alt: string; sizes: string; priority?: boolean }) {
   return (
@@ -53,28 +41,7 @@ export default function Home({ postcards }: { postcards: Postcard[] }) {
         <div className="count">0</div>
       </div>
 
-      <nav aria-label="Primary">
-        <a className="brand" href="#hero">
-          Sunshine <i>&amp;</i> Flip Flops
-        </a>
-        <div className="links">
-          {NAV.map(([h, l]) => (
-            <a key={h} href={h}>{l}</a>
-          ))}
-        </div>
-        <button id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">
-          Menu
-        </button>
-      </nav>
-      <div id="menu">
-        {NAV.map(([h, l]) => (
-          <a key={h} href={h}>{l}</a>
-        ))}
-      </div>
-      <a className="book" href={BOOK} target="_blank" rel="noopener noreferrer">
-        <span className="dot" />
-        Book a free call
-      </a>
+      <SiteNav home />
 
       <header id="hero">
         <div className="media">
@@ -308,42 +275,8 @@ export default function Home({ postcards }: { postcards: Postcard[] }) {
         </section>
       </main>
 
-      <footer>
-        <div className="g">
-          <div>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="logo" src="/img/home/logo.webp" alt="Sunshine & Flip Flops" loading="lazy" />
-            <p style={{ maxWidth: '32ch' }}>A boutique travel concierge designing journeys where care meets luxury.</p>
-          </div>
-          <div>
-            <h4>Explore</h4>
-            {NAV.map(([h, l]) => (
-              <a key={h} href={h}>{l}</a>
-            ))}
-          </div>
-          <div>
-            <h4>Reach Mary</h4>
-            <a href={SITE.phoneHref}>{SITE.phone}</a>
-            <a href={`mailto:${SITE.email}`}>Email Mary</a>
-            <a href={BOOK} target="_blank" rel="noopener noreferrer">Book a call</a>
-          </div>
-          <div>
-            <h4>Follow</h4>
-            <a href="#">Instagram</a>
-            <a href="#">Facebook</a>
-            <a href="#">Pinterest</a>
-          </div>
-        </div>
-        <div className="legal">
-          <span>&copy; {new Date().getFullYear()} Sunshine &amp; Flip Flops. Travel by Mary Augustine.</span>
-          <span>{SITE.legal.californiaSot} &middot; {SITE.legal.floridaSot}</span>
-          <span className="aff">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/img/home/affiliate.webp" alt="" loading="lazy" />
-            {SITE.legal.affiliate}
-          </span>
-        </div>
-      </footer>
+      <SiteFooter home />
+      <Tracking />
 
       <HomeMotion />
     </div>
