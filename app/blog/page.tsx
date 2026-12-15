@@ -1,7 +1,6 @@
-import Header from '@/components/site/Header';
-import Footer from '@/components/site/Footer';
 import ScrollReveal from '@/components/site/ScrollReveal';
-import FloatCall from '@/components/site/FloatCall';
+import { SiteNav, SiteFooter } from '@/components/home/SiteChrome';
+import Tracking from '@/components/Tracking';
 import BlogIndex from '@/components/site/BlogIndex';
 import { getPublishedPosts } from '@/lib/data';
 
@@ -20,11 +19,17 @@ export default async function BlogPage() {
 
   return (
     <>
-      <Header home={false} />
+      <div className="sff">
+        <SiteNav home={false} />
+      </div>
       <ScrollReveal />
-      <BlogIndex featured={featured} posts={rest} />
-      <Footer home={false} />
-      <FloatCall />
+      <main className="journal">
+        <BlogIndex featured={featured} posts={rest} />
+      </main>
+      <div className="sff">
+        <SiteFooter home={false} />
+      </div>
+      <Tracking />
     </>
   );
 }

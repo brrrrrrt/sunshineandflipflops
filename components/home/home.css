@@ -19,7 +19,7 @@ html.lenis,html.lenis body{height:auto}
 .sff #loader .count{position:absolute;bottom:var(--pad);right:var(--pad);font-size:clamp(48px,9vw,120px);font-weight:500;letter-spacing:-.05em;line-height:1}
 .sff #loader .who{position:absolute;bottom:var(--pad);left:var(--pad);font-size:14px;opacity:.7}
 .no-motion .sff #loader,.ready .sff #loader{display:none}
-.sff nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px var(--pad);color:var(--white);mix-blend-mode:difference}
+.sff nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px var(--pad);color:var(--white)}
 .sff nav .brand{font-weight:600;font-size:16px;text-decoration:none;letter-spacing:-.02em}
 .sff nav .brand i{font-family:var(--serif);font-weight:400;font-size:19px}
 .sff nav .links{display:flex;gap:28px;font-size:14px}
@@ -276,3 +276,34 @@ html.lenis,html.lenis body{height:auto}
  .sff #go .row .pill{display:none}
  .sff footer .legal{flex-direction:column;align-items:flex-start}
 }
+
+/* Dec 15 polish: one top bar for every width and page. No blend mode (it made the links collide with page text);
+   white over the hero, then a light solid bar. Links fold into Menu below 1100px so they never crowd the Book pill. */
+.sff nav{min-height:68px;padding-block:0;transition:background .35s,color .35s,box-shadow .35s}
+.sff nav.solid{background:rgba(255,253,249,.94);color:var(--ink);box-shadow:0 1px 0 var(--line);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px)}
+.sff nav.menu-open{background:transparent;color:var(--white);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.sff nav .brand{white-space:nowrap}
+@media(max-width:1099px){.sff nav .links{display:none}.sff #menuBtn{display:block;min-width:44px;text-align:right}}
+.sff #menu a:focus-visible,.sff nav a:focus-visible,.sff #menuBtn:focus-visible{outline:2px solid var(--sun);outline-offset:4px}
+/* Postcard wall caption: darker scrim so the line reads over bright beach photos */
+.sff #wall .over{background:radial-gradient(ellipse at center,rgba(6,16,31,.62) 0%,rgba(6,16,31,.38) 60%,rgba(6,16,31,.25) 100%)}
+.sff #wall .over h2{text-shadow:0 2px 30px rgba(0,0,0,.45)}
+.sff footer .legal a.priv{display:inline;padding:0;text-decoration:underline;text-underline-offset:3px}
+
+/* The Journal (blog index and posts) in the homepage's type and colours */
+.journal{--font-serif:"Instrument Serif",Georgia,serif;--font-sans:"Inter Tight",system-ui,-apple-system,sans-serif;--font-script:"Instrument Serif",Georgia,serif;--navy-900:#0a1a33;--navy-800:#0a1a33;--navy-700:#14284a;--gold-500:#f7c531;--gold-600:#b8890a;--gold-400:#f7c531;--sand-50:#fffdf9;--bg:#fffdf9;--primary:#0a1a33;--primary-deep:#0a1a33;--ink:#0a1a33;background:#fffdf9;font-family:var(--font-sans);color:var(--ink);padding-bottom:40px}
+.journal .script{font-family:"Instrument Serif",Georgia,serif;font-style:italic;color:var(--ink);transform:none}
+.journal .page-hero{padding-top:clamp(130px,16vw,190px)}
+.journal .page-hero h1,.journal h1,.journal h2,.journal h3{letter-spacing:-.02em}
+.journal .post-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:13px;color:var(--ink-soft)}
+.journal .post-meta .cat{color:var(--accent-deep);font-weight:600;text-transform:uppercase;letter-spacing:.14em;font-size:12px}
+.journal .post-meta .dot{width:3px;height:3px;border-radius:50%;background:var(--sand-300)}
+.journal .post-body p{overflow-wrap:break-word}
+@media(max-width:899px){.journal{padding-bottom:90px}}
+.sff .dd-btn .ph{color:var(--mute)}
+.sff .dd.invalid .dd-btn{border-bottom-color:#b3261e;box-shadow:0 1px 0 #b3261e}
+.journal .privacy h1{font-family:var(--font-serif);font-weight:400;font-size:clamp(40px,6vw,64px);line-height:1.05;margin:0 0 8px}
+.journal .privacy .upd{color:var(--ink-soft);font-size:14px;margin:0 0 36px}
+.journal .privacy h2{font-family:var(--font-serif);font-weight:400;font-size:clamp(26px,3vw,32px);margin:40px 0 12px}
+.journal .privacy p{font-size:17px;line-height:1.75;color:var(--ink-700);margin:0 0 16px}
+.journal .privacy a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}

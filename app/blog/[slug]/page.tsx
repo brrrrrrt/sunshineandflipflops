@@ -1,9 +1,8 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import Header from '@/components/site/Header';
-import Footer from '@/components/site/Footer';
 import ScrollReveal from '@/components/site/ScrollReveal';
-import FloatCall from '@/components/site/FloatCall';
+import { SiteNav, SiteFooter } from '@/components/home/SiteChrome';
+import Tracking from '@/components/Tracking';
 import { getPostBySlug } from '@/lib/data';
 import { CATEGORY_LABELS } from '@/lib/types';
 
@@ -38,14 +37,17 @@ export default async function PostPage({
 
   return (
     <>
-      <Header home={false} />
+      <div className="sff">
+        <SiteNav home={false} />
+      </div>
       <ScrollReveal />
-      <article className="section" style={{ paddingTop: 150 }}>
+      <main className="journal">
+      <article className="section" style={{ paddingTop: 'clamp(120px, 14vw, 160px)' }}>
         <div className="container" style={{ maxWidth: 820 }}>
           <Link href="/blog" className="blog-read" style={{ marginBottom: 28 }}>
             <span className="arrow" style={{ transform: 'scaleX(-1)' }}>→</span> Back to the Journal
           </Link>
-          <div className="meta" style={{ marginTop: 24 }}>
+          <div className="post-meta" style={{ marginTop: 24 }}>
             <span className="cat">{CATEGORY_LABELS[post.category] ?? post.category}</span>
             <span className="dot" />
             <span>{monthYear(post.published_at)}</span>
@@ -83,6 +85,7 @@ export default async function PostPage({
             </div>
           ) : null}
           <div
+            className="post-body"
             style={{
               fontSize: 18,
               lineHeight: 1.8,
@@ -98,8 +101,11 @@ export default async function PostPage({
           </div>
         </div>
       </article>
-      <Footer home={false} />
-      <FloatCall />
+      </main>
+      <div className="sff">
+        <SiteFooter home={false} />
+      </div>
+      <Tracking />
     </>
   );
 }

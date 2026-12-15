@@ -1,10 +1,13 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import { GSC_VERIFICATION } from '@/lib/tracking';
 
 export const metadata: Metadata = {
   title: 'Sunshine & Flip Flops | Curated Travel by Mary Augustine',
   description:
     'Care meets luxury. Personally crafted journeys to Caribbean sanctuaries, Disney resorts, all-inclusive escapes, wellness retreats and global cruises.',
+  // Search Console ownership tag: only rendered once NEXT_PUBLIC_GSC_VERIFICATION is set.
+  ...(GSC_VERIFICATION ? { verification: { google: GSC_VERIFICATION } } : {}),
 };
 
 const FONTS =
