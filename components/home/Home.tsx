@@ -267,7 +267,7 @@ export default function Home({ postcards }: { postcards: Postcard[] }) {
             </h2>
             <div className="row">
               <p>Your next trip begins with a conversation. Tell me who&apos;s traveling and what you&apos;re dreaming of, I&apos;ll take it from there.</p>
-              <a className="pill solid" href={BOOK} target="_blank" rel="noopener noreferrer">
+              <a className="pill solid" href={BOOK}>
                 Book a free call <span aria-hidden="true">&rarr;</span>
               </a>
             </div>

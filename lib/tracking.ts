@@ -40,6 +40,15 @@ export type VisitSource = {
   landing?: string;
 };
 
+/** Browser only: what components/Tracking.tsx remembered about this visit. */
+export function visitSource(): VisitSource {
+  try {
+    return JSON.parse(sessionStorage.getItem(SOURCE_KEY) || '{}') as VisitSource;
+  } catch {
+    return {};
+  }
+}
+
 /** One readable line, e.g. "instagram / social / bio (landed on /)". */
 export function describeSource(s: VisitSource | null): string {
   if (!s) return 'direct';

@@ -69,3 +69,18 @@ Worker name: `sunshineandflipflops`. Build command `npm run cf:build`, deploy co
 - The first deploy creates the two KV namespaces used for the page cache. Studio edits can take up to about a minute to show.
 - New photos in `public/assets` need an 800px WebP copy in `public/assets/w800` (see `lib/image-loader.ts`).
 - Try it locally in the Workers runtime: `npm run cf:preview` (runtime secrets go in `.dev.vars`).
+
+## Call booking (`/call`)
+`/call` is the general page, `/call/honeymoon` the honeymoon one. Printed QR codes open `/expo/<piece>`, `/honeymoon/<piece>`
+and `/hi`, which forward there and record the piece (`next.config.mjs`). **These addresses are on paper: never remove them.**
+
+Open times come from the owner's Google Calendar through `google/call-booking.gs`, which runs in her Google account:
+1. Signed in as her, open script.google.com, New project, and paste in the file.
+2. Services (+) > Google Calendar API > Add.
+3. Run `setup` once, allow access, and copy the key it prints.
+4. Deploy > New deployment > Web app. Execute as: Me. Who has access: Anyone. Copy the web app URL.
+5. In Cloudflare, add the runtime secrets `CALL_SCRIPT_URL` and `CALL_SCRIPT_KEY`.
+
+To change hours, she adds events titled "Open for calls" to her calendar (repeating is fine). Any busy event blocks its time.
+Until the two secrets are set, or if Google can't be reached, the page offers a call back or Google's own booking page.
+After editing the script, use Deploy > Manage deployments > Edit > New version, so the URL stays the same.

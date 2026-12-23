@@ -49,8 +49,9 @@ export default function PrivacyPage() {
 
             <h2>Booking a call</h2>
             <p>
-              The &ldquo;Book a free call&rdquo; button opens Google Calendar&apos;s appointment page, which follows
-              Google&apos;s own privacy policy.
+              The booking page asks for your name, email and phone number, and, if you like, what kind of trip you want and
+              when. The call goes on my Google Calendar, and Google emails you the invitation. The same details are saved
+              with my inquiries so I can prepare for our call.
             </p>
 
             <h2>Your choices</h2>
