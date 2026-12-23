@@ -12,3 +12,9 @@ build/
 .next/
 .env
 .env.local
+
+# Cloudflare build output
+.open-next/
+.wrangler/
+.dev.vars
+node_modules

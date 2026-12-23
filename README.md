@@ -3,7 +3,7 @@
 Travel agency site for Mary Augustine — public marketing site + **Mary's Studio**,
 a self-serve admin for the blog, the homepage postcard carousel, and inbound leads.
 
-**Stack:** Next.js 15 (App Router) · Supabase (Postgres + Auth + Storage) · deployed on Vercel.
+**Stack:** Next.js 15 (App Router) · Supabase (Postgres + Auth + Storage) · deployed on Cloudflare Workers (OpenNext).
 
 ## Layout
 ```
@@ -24,7 +24,7 @@ public/assets/           Images
 
 ## Secrets / public-repo safety
 Nothing secret is committed. All of it lives in `.env.local` (gitignored) and in
-Vercel project settings — see `.env.example`:
+the Cloudflare Worker's settings — see `.env.example`:
 - `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` — public client config (RLS protects data)
 - `SUPABASE_SERVICE_ROLE_KEY` — server-only, used solely by the gated signup route
 - `ALLOWED_ADMIN_EMAILS` — server-only allowlist for Studio access
@@ -60,3 +60,12 @@ npm run build && npm run start
 ```
 The public site renders with built-in fallback content even before the database is
 seeded, so it never looks empty.
+
+## Deploy (Cloudflare Workers)
+Worker name: `sunshineandflipflops`. Build command `npm run cf:build`, deploy command `npm run cf:deploy`.
+- **Build variables:** `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_BOOKING_URL`
+  (plus the optional `NEXT_PUBLIC_*` ones in `lib/tracking.ts`). They are baked in at build time, so rebuild after a change.
+- **Runtime secrets:** `SUPABASE_SERVICE_ROLE_KEY`, `ALLOWED_ADMIN_EMAILS`.
+- The first deploy creates the two KV namespaces used for the page cache. Studio edits can take up to about a minute to show.
+- New photos in `public/assets` need an 800px WebP copy in `public/assets/w800` (see `lib/image-loader.ts`).
+- Try it locally in the Workers runtime: `npm run cf:preview` (runtime secrets go in `.dev.vars`).

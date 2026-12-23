@@ -9,17 +9,8 @@ const nextConfig = {
   // This project has its own lockfile; pin the tracing root to silence the
   // multi-lockfile workspace-root warning.
   outputFileTracingRoot: __dirname,
-  images: {
-    // Supabase Storage public bucket — remote images for blog covers / postcards.
-    // Host comes from NEXT_PUBLIC_SUPABASE_URL; configured at runtime via remotePatterns below.
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: '*.supabase.co',
-        pathname: '/storage/v1/object/public/**',
-      },
-    ],
-  },
+  // No image optimizer on Cloudflare: lib/image-loader.ts picks pre-made sizes.
+  images: { loader: 'custom', loaderFile: './lib/image-loader.ts' },
 };
 
 export default nextConfig;
