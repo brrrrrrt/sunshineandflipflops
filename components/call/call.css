@@ -12,7 +12,7 @@
 
 .call .pic{position:relative;height:clamp(150px,24svh,260px);overflow:hidden;background:#dfe9ec}
 .call .pic img{display:block;width:100%;height:100%;object-fit:cover}
-.call.honeymoon .pic img{object-position:50% 86%}
+.call.honeymoon .pic img{object-position:50% 91%}
 .call.any .pic img{object-position:50% 50%}
 .call .brand{position:absolute;left:20px;bottom:14px;font-family:var(--serif);font-size:19px;text-decoration:none;color:#fff;text-shadow:0 1px 10px rgba(11,35,80,.55)}
 .call.honeymoon .brand{top:12px;bottom:auto;color:var(--navy);text-shadow:none}
