@@ -12,8 +12,8 @@ const COPY = {
   honeymoon: {
     title: 'Let’s plan your honeymoon.',
     text: 'Pick a time that works for you both. We talk for 20 to 30 minutes, then you get two or three trips to choose from.',
-    img: '/img/call/just-us.webp',
-    alt: 'The words “just us” written in the sand on a pink beach',
+    img: '/img/home/cove.webp',
+    alt: 'A quiet pink-sand cove between the rocks in Bermuda',
   },
   any: {
     title: 'Let’s talk about your trip.',
@@ -28,10 +28,13 @@ export default function CallPage({ trip }: { trip: Trip }) {
   const c = COPY[trip];
   return (
     <div className={`call ${trip}`}>
+      <a className="brand" href="/">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/img/call/logo.webp" alt="Sunshine & Flip Flops" width={360} height={300} />
+      </a>
       <div className="pic">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={c.img} alt={c.alt} fetchPriority="high" />
-        <a className="brand" href="/">Sunshine &amp; Flip Flops</a>
       </div>
       <main>
         <header>
