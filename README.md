@@ -3,7 +3,7 @@
 Travel agency site for Mary Augustine — public marketing site + **Mary's Studio**,
 a self-serve admin for the blog, the homepage postcard carousel, and inbound leads.
 
-**Stack:** Next.js 15 (App Router) · Supabase (Postgres + Auth + Storage) · deployed on Vercel.
+**Stack:** Next.js 15 (App Router) · Supabase (Postgres + Auth + Storage) · deployed on Cloudflare Workers (OpenNext).
 
 ## Layout
 ```
@@ -24,7 +24,7 @@ public/assets/           Images
 
 ## Secrets / public-repo safety
 Nothing secret is committed. All of it lives in `.env.local` (gitignored) and in
-Vercel project settings — see `.env.example`:
+the Cloudflare Worker's settings — see `.env.example`:
 - `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` — public client config (RLS protects data)
 - `SUPABASE_SERVICE_ROLE_KEY` — server-only, used solely by the gated signup route
 - `ALLOWED_ADMIN_EMAILS` — server-only allowlist for Studio access
@@ -60,3 +60,27 @@ npm run build && npm run start
 ```
 The public site renders with built-in fallback content even before the database is
 seeded, so it never looks empty.
+
+## Deploy (Cloudflare Workers)
+Worker name: `sunshineandflipflops`. Build command `npm run cf:build`, deploy command `npm run cf:deploy`.
+- **Build variables:** `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_BOOKING_URL`
+  (plus the optional `NEXT_PUBLIC_*` ones in `lib/tracking.ts`). They are baked in at build time, so rebuild after a change.
+- **Runtime secrets:** `SUPABASE_SERVICE_ROLE_KEY`, `ALLOWED_ADMIN_EMAILS`.
+- The first deploy creates the two KV namespaces used for the page cache. Studio edits can take up to about a minute to show.
+- New photos in `public/assets` need an 800px WebP copy in `public/assets/w800` (see `lib/image-loader.ts`).
+- Try it locally in the Workers runtime: `npm run cf:preview` (runtime secrets go in `.dev.vars`).
+
+## Call booking (`/call`)
+`/call` is the general page, `/call/honeymoon` the honeymoon one. Printed QR codes open `/expo/<piece>`, `/honeymoon/<piece>`
+and `/hi`, which forward there and record the piece (`next.config.mjs`). **These addresses are on paper: never remove them.**
+
+Open times come from the owner's Google Calendar through `google/call-booking.gs`, which runs in her Google account:
+1. Signed in as her, open script.google.com, New project, and paste in the file.
+2. Services (+) > Google Calendar API > Add.
+3. Run `setup` once, allow access, and copy the key it prints.
+4. Deploy > New deployment > Web app. Execute as: Me. Who has access: Anyone. Copy the web app URL.
+5. In Cloudflare, add the runtime secrets `CALL_SCRIPT_URL` and `CALL_SCRIPT_KEY`.
+
+To change hours, she adds events titled "Open for calls" to her calendar (repeating is fine). Any busy event blocks its time.
+Until the two secrets are set, or if Google can't be reached, the page offers a call back or Google's own booking page.
+After editing the script, use Deploy > Manage deployments > Edit > New version, so the URL stays the same.

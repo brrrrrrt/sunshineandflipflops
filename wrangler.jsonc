@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sunshineandflipflops",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "sunshineandflipflops" }],
+  // No ids on purpose: the first deploy creates both namespaces and links them.
+  "kv_namespaces": [
+    { "binding": "NEXT_INC_CACHE_KV" },
+    { "binding": "NEXT_TAG_CACHE_KV" }
+  ],
+  // Keep variables that were set in the Cloudflare dashboard.
+  "keep_vars": true,
+  "observability": { "enabled": true }
+}

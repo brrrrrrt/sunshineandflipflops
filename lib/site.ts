@@ -15,6 +15,8 @@ export const SITE = {
     floridaSot: 'Florida SOT Ref. #ST44927',
     affiliate: 'Authorized Cornerstone Affiliate',
   },
-  // Google Calendar appointment scheduling link — supplied via env.
-  bookingUrl: process.env.NEXT_PUBLIC_BOOKING_URL ?? '',
+  // Google's own appointment page: the backup on /call when the calendar can't be reached.
+  bookingUrl:
+    process.env.NEXT_PUBLIC_BOOKING_URL ||
+    'https://calendar.google.com/calendar/appointments/schedules/AcZssZ3ecaE6x5KLj8a-TO4RE1esq7sntgDHN6293GE9zaqQxcy9SUczfGgGkHkxiQsgH_l5LSEsrkB_?gv=true',
 } as const;

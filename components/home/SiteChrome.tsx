@@ -3,10 +3,8 @@ import { SOCIAL } from '@/lib/tracking';
 import NavBehavior from './NavBehavior';
 import './home.css';
 
-// Booking link comes from env (see lib/site.ts); this is the same public scheduling page as a fallback.
-export const BOOK =
-  SITE.bookingUrl ||
-  'https://calendar.google.com/calendar/appointments/schedules/AcZssZ3ecaE6x5KLj8a-TO4RE1esq7sntgDHN6293GE9zaqQxcy9SUczfGgGkHkxiQsgH_l5LSEsrkB_?gv=true';
+// Every "Book a call" button opens our own booking page (app/call).
+export const BOOK = '/call';
 
 const NAV: [string, string][] = [
   ['#about', 'About Mary'],
@@ -43,7 +41,7 @@ export function SiteNav({ home }: { home: boolean }) {
           <a key={h} href={h}>{l}</a>
         ))}
       </div>
-      <a className="book" href={BOOK} target="_blank" rel="noopener noreferrer">
+      <a className="book" href={BOOK}>
         <span className="dot" />
         Book a free call
       </a>
@@ -72,7 +70,7 @@ export function SiteFooter({ home }: { home: boolean }) {
           <h4>Reach Mary</h4>
           <a href={SITE.phoneHref}>{SITE.phone}</a>
           <a href={`mailto:${SITE.email}`}>Email Mary</a>
-          <a href={BOOK} target="_blank" rel="noopener noreferrer">Book a call</a>
+          <a href={BOOK}>Book a call</a>
         </div>
         {SOCIAL.length ? (
           <div>

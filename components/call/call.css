@@ -1,0 +1,83 @@
+/* Booking page. Same type and colours as the printed expo pieces that lead here. */
+.call{--navy:#0b2350;--sun:#ffc917;--teal:#0d8f9c;--ink:#0b2350;--mute:#55617a;--line:#cfd6e2;--serif:"Newsreader",Georgia,serif;--sans:"Outfit",system-ui,-apple-system,sans-serif;min-height:100svh;background:#fff;color:var(--ink);font:400 17px/1.5 var(--sans);-webkit-font-smoothing:antialiased;color-scheme:light}
+.call *{box-sizing:border-box}
+.call h1,.call h2,.call h3{font-family:var(--serif);font-weight:400;color:inherit;margin:0;letter-spacing:-.015em;line-height:1.08;text-wrap:balance}
+.call h2:focus{outline:none}
+.call p{margin:0}
+.call a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.call button,.call input{font:inherit;color:inherit;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent}
+.call button{cursor:pointer;touch-action:manipulation}
+.call :is(button,a,input):focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.call .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+.call .pic{position:relative;height:clamp(120px,19svh,220px);overflow:hidden;background:#dfe9ec}
+.call .pic img{display:block;width:100%;height:100%;object-fit:cover}
+.call.honeymoon .pic img{object-position:50% 47%}
+.call.any .pic img{object-position:50% 50%}
+.call .brand{display:block;width:fit-content;margin:0 auto;padding:12px 20px 10px}
+.call .brand img{display:block;height:84px;width:auto}
+.call main{padding:22px 20px calc(32px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto}
+.call header h1{font-size:clamp(34px,9.6vw,46px)}
+.call header p{margin-top:12px;color:var(--mute)}
+.call .booker{margin-top:22px;scroll-margin-top:16px}
+.call .booker h2{font-size:27px}
+.call .booker h3{font-size:20px;margin:22px 0 12px}
+
+.call .days{display:flex;gap:8px;overflow-x:auto;margin:14px -20px 0;padding:3px 20px;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding-inline:20px}
+.call .days::-webkit-scrollbar{display:none}
+.call .days.all{flex-wrap:wrap;overflow:visible}
+.call .days button{flex:none;width:64px;padding:9px 0 10px;border:1px solid var(--line);border-radius:12px;background:#fff;display:grid;justify-items:center;line-height:1.2;font-size:14px;color:var(--mute);scroll-snap-align:start}
+.call .days b{font-weight:500;font-size:23px;color:var(--ink)}
+.call .days button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.call .days button[aria-pressed=true] b{color:var(--sun)}
+.call .times{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.call .times button{min-height:54px;border:1.5px solid var(--navy);border-radius:12px;background:#fff;font-weight:500;font-size:18px;transition:background .15s}
+.call .times button:active{background:var(--sun)}
+@media(hover:hover){.call .times button:hover{background:var(--sun)}}
+.call .zone{margin-top:12px;font-size:14px;color:var(--mute)}
+.call .link{background:none;border:0;padding:12px 0;min-height:44px;font-weight:500;color:#0a6f79;text-decoration:underline;text-underline-offset:4px;text-align:left}
+.call .link.more{display:block;font-size:15px;margin-bottom:-14px}
+.call .link.back{display:block;margin-top:-10px}
+.call .loading{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.call .loading i{height:54px;border-radius:12px;background:#edf1f5;animation:call-wait 1.2s ease-in-out infinite alternate}
+@keyframes call-wait{to{opacity:.45}}
+@media(prefers-reduced-motion:reduce){.call .loading i{animation:none}}
+.call .backup{display:grid;gap:12px;margin-top:16px}
+
+.call form{display:grid;gap:18px;margin-top:20px}
+.call label{display:grid;gap:6px;font-weight:500;font-size:16px}
+.call em{font-style:normal;font-weight:400;color:var(--mute);font-size:14px;margin-left:4px}
+.call input{width:100%;height:54px;padding:0 14px;border:1.5px solid #8f9bb0;border-radius:12px;background:#fff;font-size:17px;font-weight:400}
+.call input:focus{border-color:var(--navy)}
+.call fieldset{border:0;padding:0;margin:0;min-width:0}
+.call legend{padding:0;margin-bottom:8px;font-weight:500;font-size:16px}
+.call .chips{display:flex;flex-wrap:wrap;gap:8px}
+.call .chips button{min-height:46px;padding:0 16px;border:1.5px solid var(--line);border-radius:12px;background:#fff}
+.call .chips.two{display:grid;grid-template-columns:1fr 1fr}
+.call .chips button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.call .hp{position:absolute;left:-9999px}
+.call .go{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;border:0;border-radius:12px;background:var(--sun);color:var(--navy);font-weight:600;font-size:18px;text-decoration:none}
+.call .go.plain{background:#fff;border:1.5px solid var(--navy)}
+.call .go:disabled{opacity:.6;cursor:default}
+.call .err{padding:12px 14px;border-radius:12px;background:#fdecea;color:#8a1c12;font-size:16px}
+.call .booker h2+.err{margin-top:14px}
+
+.call .done{padding:26px 22px;border-radius:16px;background:var(--navy);color:#fff}
+.call .done h2{font-size:36px;color:var(--sun)}
+.call .done .big{font-family:var(--serif);font-size:25px;line-height:1.2;margin-top:10px}
+.call .done p{margin-top:14px;overflow-wrap:anywhere}
+.call .done .sig{font-family:var(--serif);font-style:italic;font-size:26px}
+.call .done :focus-visible{outline-color:var(--sun)}
+.call footer{margin-top:34px;padding-top:20px;border-top:1px solid var(--line)}
+.call footer .fine{margin-top:12px;font-size:13px;color:var(--mute)}
+
+@media(min-width:900px){
+ .call{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr}
+ .call .pic{grid-column:1;grid-row:1/3;position:sticky;top:0;height:100svh}
+ .call .brand{grid-column:2;margin:0;padding:44px 48px 0}
+ .call .brand img{height:120px}
+ .call main{grid-column:2;padding:26px 48px 64px;width:100%;max-width:640px}
+ .call header h1{font-size:52px}
+ .call .days{flex-wrap:wrap;overflow:visible;margin-inline:0;padding-inline:0}
+ .call .times{grid-template-columns:repeat(3,minmax(0,1fr))}
+}

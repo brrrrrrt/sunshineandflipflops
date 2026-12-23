@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { HEARD_FROM, SOURCE_KEY, type VisitSource } from '@/lib/tracking';
+import { HEARD_FROM, visitSource } from '@/lib/tracking';
 
 const TRIP_TYPES = ['All-Inclusive Escape', 'Disney / Parks', 'Caribbean', 'Wellness Retreat', 'Cruise', 'Not sure yet'];
 
@@ -10,14 +10,6 @@ type Status = 'idle' | 'sending' | 'ok' | 'err' | 'heard';
 declare global {
   interface Window {
     sffTrack?: (name: string, params?: Record<string, unknown>) => void;
-  }
-}
-
-function visitSource(): VisitSource {
-  try {
-    return JSON.parse(sessionStorage.getItem(SOURCE_KEY) || '{}') as VisitSource;
-  } catch {
-    return {};
   }
 }
 

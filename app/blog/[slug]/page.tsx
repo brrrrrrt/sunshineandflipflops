@@ -8,6 +8,11 @@ import { CATEGORY_LABELS } from '@/lib/types';
 
 export const revalidate = 300;
 
+// Render each post on its first visit, then keep it cached like the other public pages.
+export function generateStaticParams() {
+  return [];
+}
+
 function monthYear(iso: string | null): string {
   if (!iso) return '';
   return new Date(iso).toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
