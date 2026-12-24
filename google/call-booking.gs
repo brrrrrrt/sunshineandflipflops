@@ -10,15 +10,15 @@
  */
 const TZ = 'America/New_York';
 const MINUTES = 30;       // length of a call
-const EVERY = 45;         // a start time every 45 minutes, which leaves a break
+const EVERY = 30;         // a start time every 30 minutes
 const NOTICE_HOURS = 3;   // earliest bookable time from now
 const DAYS_AHEAD = 42;
 const MAX_NEW_PER_DAY = 25; // safety stop if someone abuses the form
 const OPEN_TITLE = /^\s*open for calls\s*$/i;
-// 0 = Sunday. Same hours as the earlier Google appointment page.
+// 0 = Sunday. Weekdays 5 to 6 PM, weekends 9 AM to 5 PM.
 const HOURS = {
-  0: ['09:00', '17:00'], 1: ['17:00', '19:45'], 2: ['17:00', '19:45'], 3: ['17:00', '19:45'],
-  4: ['17:00', '19:45'], 5: ['17:00', '19:45'], 6: ['09:00', '17:00'],
+  0: ['09:00', '17:00'], 1: ['17:00', '18:00'], 2: ['17:00', '18:00'], 3: ['17:00', '18:00'],
+  4: ['17:00', '18:00'], 5: ['17:00', '18:00'], 6: ['09:00', '17:00'],
 };
 
 /** Run once by hand: grants access and prints the key for the website. */
