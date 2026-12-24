@@ -75,6 +75,9 @@ export async function POST(req: Request) {
       // A booked call is already on the calendar. A callback request exists nowhere else, so say it failed.
       if (!start) return bad('save', 500);
     }
+  } else if (!start && process.env.NODE_ENV === 'production') {
+    console.error('call: Supabase is not configured, callback request not saved');
+    return bad('save', 503);
   }
   return NextResponse.json({ ok: true, meet });
 }

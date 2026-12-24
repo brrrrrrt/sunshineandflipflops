@@ -29,9 +29,13 @@ export async function POST(req: Request) {
 
   const { flagged, reason } = detectSalesLead({ name, email, message, trip_type });
 
-  // In local/dev without Supabase configured, accept the submission so the
-  // form still works; the lead simply isn't persisted.
+  // Without Supabase configured, accept the submission in local dev only. On the
+  // live site, say it failed so the visitor calls or emails instead.
   if (!hasSupabaseEnv()) {
+    if (process.env.NODE_ENV === 'production') {
+      console.error('contact: Supabase is not configured, message not saved');
+      return NextResponse.json({ error: 'Could not save your message' }, { status: 503 });
+    }
     return NextResponse.json({ ok: true, stored: false });
   }
 
