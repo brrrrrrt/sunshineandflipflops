@@ -3,6 +3,7 @@ import { createPublicClient, hasSupabaseEnv } from '@/lib/supabase/public';
 import { detectSalesLead } from '@/lib/spam';
 import { describeSource } from '@/lib/tracking';
 import { cleanSource } from '@/lib/source';
+import { emailMary } from '@/lib/call/calendar';
 
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 const clamp = (v: unknown, n: number) => String(v ?? '').trim().slice(0, n);
@@ -28,17 +29,34 @@ export async function POST(req: Request) {
   }
 
   const { flagged, reason } = detectSalesLead({ name, email, message, trip_type });
+  const sendEmail = () =>
+    emailMary({
+      subject: `${flagged ? 'Possible sales pitch' : 'Website message'} from ${name}`,
+      replyTo: email,
+      text: [
+        message,
+        '',
+        `Name: ${name}`,
+        `Email: ${email}`,
+        trip_type ? `Trip: ${trip_type}` : '',
+        heard_about ? `Heard about you: ${heard_about}` : '',
+        '',
+        'Reply to this email to answer them.',
+      ].join('\n'),
+    });
 
   // Without Supabase configured, accept the submission in local dev only. On the
   // live site, say it failed so the visitor calls or emails instead.
   if (!hasSupabaseEnv()) {
     if (process.env.NODE_ENV === 'production') {
+      if (await sendEmail()) return NextResponse.json({ ok: true, stored: false });
       console.error('contact: Supabase is not configured, message not saved');
       return NextResponse.json({ error: 'Could not save your message' }, { status: 503 });
     }
     return NextResponse.json({ ok: true, stored: false });
   }
 
+  const emailed = sendEmail();
   const sb = createPublicClient();
   const base = { name, email, trip_type, message, flagged, flag_reason: reason };
   let { error } = await sb.from('leads').insert({ ...base, heard_about, source });
@@ -50,8 +68,10 @@ export async function POST(req: Request) {
     ({ error } = await sb.from('leads').insert({ ...base, message: message + extra }));
   }
 
-  if (error) {
+  const sent = await emailed;
+  if (error) console.error('contact lead', error.message);
+  if (error && !sent) {
     return NextResponse.json({ error: 'Could not save your message' }, { status: 500 });
   }
-  return NextResponse.json({ ok: true, stored: true });
+  return NextResponse.json({ ok: true, stored: !error });
 }

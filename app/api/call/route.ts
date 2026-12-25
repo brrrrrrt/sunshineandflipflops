@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { createPublicClient, hasSupabaseEnv } from '@/lib/supabase/public';
 import { cleanSource } from '@/lib/source';
 import { describeSource } from '@/lib/tracking';
-import { bookSlot, callCalendarReady } from '@/lib/call/calendar';
+import { bookSlot, callCalendarReady, emailMary } from '@/lib/call/calendar';
 import { WANTS } from '@/lib/call/options';
 
 const EMAIL_RE = /^[^@\s<>,;"]+@[^@\s<>,;"]+\.[^@\s<>,;"]+$/;
@@ -64,6 +64,15 @@ export async function POST(req: Request) {
     ...details,
   ].join('\n');
 
+  // A booked call is already on her calendar. A callback request needs an email.
+  const emailed = start
+    ? Promise.resolve(false)
+    : emailMary({
+        subject: `Call back request from ${name}`,
+        replyTo: email,
+        text: [message, '', `Name: ${name}`, `Email: ${email}`].join('\n'),
+      });
+
   if (hasSupabaseEnv()) {
     const sb = createPublicClient();
     const base = { name, email, trip_type: honeymoon ? 'Honeymoon' : 'Trip call', message, flagged: false, flag_reason: '' };
@@ -72,12 +81,13 @@ export async function POST(req: Request) {
     if (error) ({ error } = await sb.from('leads').insert({ ...base, message: `${message}\nArrived from: ${describeSource(source)}` }));
     if (error) {
       console.error('call lead', error.message);
-      // A booked call is already on the calendar. A callback request exists nowhere else, so say it failed.
-      if (!start) return bad('save', 500);
+      // Saved nowhere and not emailed: say it failed.
+      if (!start && !(await emailed)) return bad('save', 500);
     }
-  } else if (!start && process.env.NODE_ENV === 'production') {
+  } else if (!start && process.env.NODE_ENV === 'production' && !(await emailed)) {
     console.error('call: Supabase is not configured, callback request not saved');
     return bad('save', 503);
   }
+  await emailed;
   return NextResponse.json({ ok: true, meet });
 }

@@ -14,6 +14,7 @@ const EVERY = 30;         // a start time every 30 minutes
 const NOTICE_HOURS = 3;   // earliest bookable time from now
 const DAYS_AHEAD = 42;
 const MAX_NEW_PER_DAY = 25; // safety stop if someone abuses the form
+const MAX_EMAILS_PER_DAY = 40;
 const OPEN_TITLE = /^\s*open for calls\s*$/i;
 // 0 = Sunday. Weekdays 5 to 6 PM, weekends 9 AM to 5 PM.
 const HOURS = {
@@ -28,6 +29,7 @@ function setup() {
     props.setProperty('CALL_KEY', Utilities.getUuid() + Utilities.getUuid());
   }
   console.log('Open times found: ' + openSlots_(new Date()).length);
+  console.log('Website messages go to: ' + owner_() + '. Emails left today: ' + MailApp.getRemainingDailyQuota());
   console.log('CALL_SCRIPT_KEY: ' + props.getProperty('CALL_KEY'));
 }
 
@@ -38,6 +40,7 @@ function doPost(e) {
     if (!key || body.key !== key) return json_({ error: 'denied' });
     if (body.action === 'slots') return json_({ slots: openSlots_(new Date()), minutes: MINUTES });
     if (body.action === 'book') return json_(book_(body));
+    if (body.action === 'notify') return json_(notify_(body));
     return json_({ error: 'unknown' });
   } catch (err) {
     console.error(err);
@@ -47,6 +50,35 @@ function doPost(e) {
 
 function json_(o) {
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+}
+
+/** The address of the account this runs in. */
+function owner_() {
+  return Calendar.Calendars.get('primary').id;
+}
+
+/** Emails a website message to the account owner. Reply goes to the visitor. Never emails anyone else. */
+function notify_(b) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(5000);
+  try {
+    const props = PropertiesService.getScriptProperties();
+    const today = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd');
+    const last = String(props.getProperty('EMAILS') || '').split(' ');
+    const sent = last[0] === today ? Number(last[1]) || 0 : 0;
+    if (sent >= MAX_EMAILS_PER_DAY) return { error: 'full' };
+    MailApp.sendEmail({
+      to: owner_(),
+      replyTo: String(b.replyTo || ''),
+      subject: String(b.subject || 'Website message').replace(/\s+/g, ' ').slice(0, 200),
+      body: String(b.text || '').slice(0, 8000),
+      name: 'Your website',
+    });
+    props.setProperty('EMAILS', today + ' ' + (sent + 1));
+    return { ok: true };
+  } finally {
+    lock.releaseLock();
+  }
 }
 
 function events_(from, to) {
