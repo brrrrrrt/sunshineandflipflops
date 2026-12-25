@@ -83,4 +83,5 @@ Open times come from the owner's Google Calendar through `google/call-booking.gs
 
 To change hours, she adds events titled "Open for calls" to her calendar (repeating is fine). Any busy event blocks its time.
 Until the two secrets are set, or if Google can't be reached, the page offers a call back or Google's own booking page.
-After editing the script, use Deploy > Manage deployments > Edit > New version, so the URL stays the same.
+The same script emails contact form messages and call back requests to the account owner (they are also saved in the Studio).
+After editing the script, run `setup` again if it needs new access, then use Deploy > Manage deployments > Edit > New version, so the URL stays the same.

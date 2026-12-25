@@ -50,3 +50,19 @@ export async function getSlots(fresh = false): Promise<string[]> {
 export function bookSlot(input: BookInput): Promise<BookResult> {
   return ask<BookResult>({ action: 'book', ...input }, 25000);
 }
+
+/**
+ * Emails a website message to Mary through the same script. Resolves to whether
+ * it was sent and never throws, so a mail problem can't lose a saved lead.
+ */
+export async function emailMary(m: { subject: string; replyTo: string; text: string }): Promise<boolean> {
+  if (!callCalendarReady()) return false;
+  try {
+    const r = await ask<{ ok?: boolean; error?: string }>({ action: 'notify', ...m }, 10000);
+    if (!r.ok) console.error('email', r.error);
+    return Boolean(r.ok);
+  } catch (e) {
+    console.error('email', (e as Error).message);
+    return false;
+  }
+}
