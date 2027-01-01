@@ -1,3 +1,4 @@
+import { currentOffers } from '@/lib/offers';
 import { SITE } from '@/lib/site';
 import { SOCIAL } from '@/lib/tracking';
 import NavBehavior from './NavBehavior';
@@ -15,8 +16,12 @@ const NAV: [string, string][] = [
   ['#contact', 'Contact'],
 ];
 
+// "Offers" only shows while an offer is running (lib/offers.ts).
+const items = (): [string, string][] =>
+  currentOffers().length ? [...NAV.slice(0, 4), ['/offers', 'Offers'], ...NAV.slice(4)] : NAV;
+
 // On the homepage the section links are in-page anchors; everywhere else they point back to the homepage.
-const links = (home: boolean) => NAV.map(([h, l]) => [h.startsWith('#') && !home ? `/${h}` : h, l] as const);
+const links = (home: boolean) => items().map(([h, l]) => [h.startsWith('#') && !home ? `/${h}` : h, l] as const);
 
 /** Top bar, full-screen menu and the Book pill. Shared by the homepage and the Journal so they match. */
 export function SiteNav({ home }: { home: boolean }) {

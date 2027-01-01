@@ -30,7 +30,7 @@ html.lenis,html.lenis body{height:auto}
 .sff .book:hover{transform:scale(1.04)}
 .sff .book .dot{width:7px;height:7px;border-radius:50%;background:var(--navy)}
 .sff #menuBtn{display:none;background:none;border:0;color:inherit;font:600 14px var(--sans);height:44px;padding:0;cursor:pointer}
-@media(min-width:900px){.sff nav{padding-right:calc(var(--pad) + 160px)}}
+@media(min-width:900px){.sff nav{padding-right:calc(var(--pad) + 188px)}}
 @media(max-width:899px){.sff nav .links{display:none}
 .sff #menuBtn{display:block}
 .sff .book{top:auto;bottom:16px;right:16px;left:16px;justify-content:center;height:52px;font-size:15px}
@@ -307,3 +307,18 @@ html.lenis,html.lenis body{height:auto}
 .journal .privacy h2{font-family:var(--font-serif);font-weight:400;font-size:clamp(26px,3vw,32px);margin:40px 0 12px}
 .journal .privacy p{font-size:17px;line-height:1.75;color:var(--ink-700);margin:0 0 16px}
 .journal .privacy a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+
+/* Current offers */
+.sff .offers{padding-top:clamp(110px,16vh,160px);padding-bottom:clamp(70px,10vh,120px);max-width:1180px;margin-inline:auto}
+.sff .offers header h1{font-size:clamp(38px,4.6vw,64px)}
+.sff .offers header p{margin-top:18px;max-width:52ch;color:var(--mute)}
+.sff .offers section{margin-top:clamp(40px,6vh,64px);padding-top:28px;border-top:1px solid var(--line)}
+.sff .offers h2{font-size:clamp(25px,2.4vw,34px);letter-spacing:-.025em;line-height:1.1}
+.sff .offers .what p{margin-top:12px;max-width:62ch}
+.sff .offers .what .by{font-weight:600}
+.sff .offers .sheets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,32px);margin-top:30px}
+.sff .offers .sheets a{display:block;border:1px solid var(--line)}
+.sff .offers .sheets img{width:100%;height:auto}
+.sff .offers .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.sff .offers .credit{margin-top:28px;font-size:13px;color:var(--mute);max-width:80ch}
+@media(max-width:699px){.sff .offers .sheets{grid-template-columns:1fr}.sff .offers .acts .pill{width:100%;justify-content:center}}
