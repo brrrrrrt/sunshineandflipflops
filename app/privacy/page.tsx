@@ -3,6 +3,9 @@ import { GA_ID } from '@/lib/tracking';
 import { SiteNav, SiteFooter } from '@/components/home/SiteChrome';
 import Tracking from '@/components/Tracking';
 
+// The menu only lists Offers while one is running.
+export const revalidate = 300;
+
 export const metadata = {
   title: 'Privacy | Sunshine & Flip Flops',
   description: 'What Sunshine & Flip Flops collects through this website, and how it is used.',
